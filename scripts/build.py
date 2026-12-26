@@ -73,7 +73,7 @@ APPS = [
         ("back-for-seconds", "Back for Seconds", "iPhone · iPad", "Remembers the restaurants you love, the ones you want to try, and what you ordered there.", "beta", "https://backforsecondsapp.com", ""),
     ]),
     ("Your stuff, in order", [
-        ("crate", "Crate Music Library", "iPhone · iPad · Apple Watch", "Your Apple Music library as a room full of records. Ask for playlists in plain words, make mixtapes, see every play.", "live", "https://cratemusicapp.com", "https://apps.apple.com/us/app/crate-music-library/id6814223022"),
+        ("crate", "Crate Music Library", "iPhone · iPad · Mac · Apple Watch", "Your Apple Music library as a room full of records. Ask for playlists in plain words, make mixtapes, see every play.", "live", "https://cratemusicapp.com", "https://apps.apple.com/us/app/crate-music-library/id6814223022"),
         ("quest-chronicle", "Quest Chronicle", "Mac · iPhone · iPad", "A game library and play tracker. Connect Steam, Xbox or PlayStation and it logs your sessions while you play.", "beta", "https://questchronicleapp.com", ""),
         ("stash", "Stash Library", "Mac · iPhone · iPad", "Saves any tab with one key, knows which links you've opened, and archives what you are done with.", "beta", "https://stashlibraryapp.com", ""),
         ("thumb-through", "Thumb Through", "iPhone · iPad", "Swipe through any folder of photos, one at a time. Keep the good ones, clear out the rest.", "beta", "https://thumbthroughapp.com", ""),
@@ -92,7 +92,7 @@ TAGS = {"live": ("live", "On the App Store"), "beta": ("beta", "Public beta"), "
 
 
 # Apps with a video get a "Watch the video" link on their card.
-VIDEOS = {"barrelbook": "https://youtu.be/oApVrpc03qM"}
+VIDEOS = {"barrelbook": "https://youtu.be/oApVrpc03qM", "crate": "https://youtu.be/PKSSj2alp2k"}
 
 
 def app_card(a):
