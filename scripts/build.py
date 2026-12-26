@@ -67,21 +67,25 @@ FOOT = '''</main>
 APPS = [
     # slug, name, platforms, pitch, status(live|beta|soon), url, store
     ("Everyday life", [
-        ("habit-traffic", "Habit Traffic", "iPhone · iPad · Apple Watch", "Gives every routine a green, yellow or red light, so you always know what needs your attention today.", "beta", "https://habittraffic.com", ""),
+        ("habit-traffic", "Habit Traffic", "iPhone · iPad · Mac · Apple Watch", "Gives every routine a green, yellow or red light, so you always know what needs your attention today.", "beta", "https://habittraffic.com", ""),
         ("miles-ahead", "Miles Ahead of Lease", "iPhone · iPad", "Log your odometer now and then and see whether you are ahead of your lease allowance, and what an overage would cost.", "live", "https://milesaheadoflease.com", "https://apps.apple.com/us/app/miles-ahead-of-lease/id6751857922"),
         ("barrelbook", "BarrelBook", "iPhone · iPad · Mac", "The whiskey collection app for serious collectors. Track every bottle, log tastings and manage your wishlist.", "live", "https://www.barrelbookapp.com", "https://apps.apple.com/us/app/barrelbook/id6751058765"),
+        ("back-for-seconds", "Back for Seconds", "iPhone · iPad", "Remembers the restaurants you love, the ones you want to try, and what you ordered there.", "beta", "https://backforsecondsapp.com", ""),
     ]),
     ("Your stuff, in order", [
-        ("crate", "Crate Music Library", "iPhone · iPad", "Your Apple Music library as a room full of records. Ask for playlists in plain words, make mixtapes, see every play.", "soon", "https://cratemusicapp.com", ""),
-        ("quest-chronicle", "Quest Chronicle", "Mac · iPhone · iPad", "A game library and play tracker. Connect Steam or Xbox and it logs your sessions while you play.", "beta", "https://questchronicleapp.com", ""),
+        ("crate", "Crate Music Library", "iPhone · iPad · Apple Watch", "Your Apple Music library as a room full of records. Ask for playlists in plain words, make mixtapes, see every play.", "live", "https://cratemusicapp.com", "https://apps.apple.com/us/app/crate-music-library/id6814223022"),
+        ("quest-chronicle", "Quest Chronicle", "Mac · iPhone · iPad", "A game library and play tracker. Connect Steam, Xbox or PlayStation and it logs your sessions while you play.", "beta", "https://questchronicleapp.com", ""),
         ("stash", "Stash Library", "Mac · iPhone · iPad", "Saves any tab with one key, knows which links you've opened, and archives what you are done with.", "beta", "https://stashlibraryapp.com", ""),
         ("thumb-through", "Thumb Through", "iPhone · iPad", "Swipe through any folder of photos, one at a time. Keep the good ones, clear out the rest.", "beta", "https://thumbthroughapp.com", ""),
+        ("thousandfold", "Thousandfold", "iPhone · iPad · Mac", "Pick any photo and it's rebuilt out of the rest of your library, tile by tile.", "beta", "https://thousandfoldapp.com", ""),
         ("snipe", "Snipe", "Mac · iPhone · iPad", "Keeps the apps you mean to buy in one list and tells you when one drops, goes free, or hits your price.", "beta", "https://snipeappsales.com", ""),
     ]),
     ("Torah and music", [
         ("torah-turn-it", "Torah: Turn It", "iPhone · iPad", "This week's Torah portion for anyone curious: the story in plain English, a question to talk over, a few minutes a day.", "beta", "https://torahturnit.com", ""),
         ("torah-tones", "Torah Tones", "iPad · AUv3 plug-in", "Play the melodic phrases of Torah chanting as MIDI, in any key and mode, locked to your host's tempo.", "beta", "https://torahtones.com", ""),
         ("shofar-tones", "Shofar Tones", "iPad · AUv3 plug-in", "A real ram's horn recording, five real rooms and a step sequencer, played in time with your music.", "beta", "https://eroxx.github.io/shofartones-website/", ""),
+        ("patchcord", "Patchcord", "Mac · iPad · iPhone", "Play the synths and effects on one of your devices from another, in time, over Wi-Fi or a USB-C cable.", "live", "https://patchcordapp.com", "https://apps.apple.com/us/app/patchcord-plugins-anywhere/id6841199832"),
+        ("hazeshow", "Hazeshow", "iPhone · iPad · Mac · Apple TV", "Listens to your music and lights a stage for it, live: an arena rig, a jazz club, a concert hall, and paintings and galaxies that grow with the song.", "beta", "https://hazeshow.com", ""),
     ]),
 ]
 TAGS = {"live": ("live", "On the App Store"), "beta": ("beta", "Public beta"), "soon": ("soon", "Coming soon")}
@@ -133,7 +137,7 @@ def index():
 <div class="icon-fan" aria-hidden="true">{fan(["habit-traffic", "crate", "barrelbook", "stash", "torah-turn-it", "snipe", "quest-chronicle", "thumb-through"])}</div>
 <span class="kicker">Apps</span>
 <h3>Eric Linder's apps</h3>
-<p>Eleven apps for iPhone, iPad, Mac and Apple Watch, from habit tracking to whiskey collections to Torah study. Small, careful and built one at a time.</p>
+<p>Fifteen apps for iPhone, iPad, Mac, Apple Watch and Apple TV, from habit tracking to whiskey collections to Torah study. Small, careful and built one at a time.</p>
 <span class="who">For anyone with an iPhone, iPad, Mac or Apple Watch.</span>
 <span class="go">See all the apps <span aria-hidden="true">→</span></span>
 </a>
@@ -297,7 +301,7 @@ def consulting():
 
 def apps():
     return head("Apps by Eric Linder | Chai Wellness",
-                "Eleven small, careful apps for iPhone, iPad, Mac and Apple Watch: habits, collections, music, photos, prices, and Torah.", "apps.html") + f'''
+                "Fifteen small, careful apps for iPhone, iPad, Mac, Apple Watch and Apple TV: habits, collections, music, photos, prices, and Torah.", "apps.html") + f'''
 <section class="page-title"><div class="wrap">
 <p class="eyebrow">Apps</p>
 <h1>Small apps, <em>made carefully.</em></h1>
@@ -355,6 +359,16 @@ def contact():
 ''' + FOOT
 
 
-for name, fn in [("index.html", index), ("emily.html", emily), ("consulting.html", consulting), ("apps.html", apps), ("contact.html", contact)]:
-    (ROOT / name).write_text(fn(), encoding="utf-8")
-    print("wrote", name)
+# The live pages have been edited by hand since they were first written here (Dr. Mouilso's wording and more), so by
+# default this only rewrites the app cards in apps.html. --all rewrites every page and LOSES those edits.
+import re, sys
+if "--all" in sys.argv:
+    for name, fn in [("index.html", index), ("emily.html", emily), ("consulting.html", consulting), ("apps.html", apps), ("contact.html", contact)]:
+        (ROOT / name).write_text(fn(), encoding="utf-8")
+        print("wrote", name)
+else:
+    p = ROOT / "apps.html"
+    new, n = re.subn(r'<div class="app-group">[\s\S]*</a></div></div>', lambda m: apps_groups(), p.read_text(encoding="utf-8"), count=1)
+    assert n == 1, "app cards not found in apps.html"
+    p.write_text(new, encoding="utf-8")
+    print("wrote the app cards in apps.html")
