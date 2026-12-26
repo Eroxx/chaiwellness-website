@@ -69,7 +69,7 @@ APPS = [
     ("Everyday life", [
         ("habit-traffic", "Habit Traffic", "iPhone · iPad · Apple Watch", "Gives every routine a green, yellow or red light, so you always know what needs your attention today.", "beta", "https://habittraffic.com", ""),
         ("miles-ahead", "Miles Ahead of Lease", "iPhone · iPad", "Log your odometer now and then and see whether you are ahead of your lease allowance, and what an overage would cost.", "live", "https://milesaheadoflease.com", "https://apps.apple.com/us/app/miles-ahead-of-lease/id6751857922"),
-        ("barrelbook", "BarrelBook", "iPhone · iPad", "The whiskey collection app for serious collectors. Track every bottle, log tastings and manage your wishlist.", "live", "https://www.barrelbookapp.com", "https://apps.apple.com/us/app/barrelbook/id6751058765"),
+        ("barrelbook", "BarrelBook", "iPhone · iPad · Mac", "The whiskey collection app for serious collectors. Track every bottle, log tastings and manage your wishlist.", "live", "https://www.barrelbookapp.com", "https://apps.apple.com/us/app/barrelbook/id6751058765"),
     ]),
     ("Your stuff, in order", [
         ("crate", "Crate Music Library", "iPhone · iPad", "Your Apple Music library as a room full of records. Ask for playlists in plain words, make mixtapes, see every play.", "soon", "https://cratemusicapp.com", ""),
@@ -87,10 +87,16 @@ APPS = [
 TAGS = {"live": ("live", "On the App Store"), "beta": ("beta", "Public beta"), "soon": ("soon", "Coming soon")}
 
 
+# Apps with a video get a "Watch the video" link on their card.
+VIDEOS = {"barrelbook": "https://youtu.be/oApVrpc03qM"}
+
+
 def app_card(a):
     slug, name, plat, pitch, st, url, store = a
     cls, label = TAGS[st]
     href = store or url
+    if slug in VIDEOS:
+        return f'''<div class="app"><img src="img/apps/{slug}.webp" width="76" height="76" alt="" loading="lazy"><div><h4><a class="cover" href="{href}" rel="noopener">{html.escape(name)}</a></h4><div class="plat">{plat}</div><p>{html.escape(pitch)}</p><span class="tag {cls}">{label}</span><a class="watch" href="{VIDEOS[slug]}" rel="noopener">Watch the video</a></div></div>'''
     return f'''<a class="app" href="{href}" rel="noopener"><img src="img/apps/{slug}.webp" width="76" height="76" alt="" loading="lazy"><div><h4>{html.escape(name)}</h4><div class="plat">{plat}</div><p>{html.escape(pitch)}</p><span class="tag {cls}">{label}</span></div></a>'''
 
 
